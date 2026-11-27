@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Simpan Kode</title>
+</head>
+<body>
+
+    <textarea id="editor" rows="10" cols="50" placeholder="Tulis kode di sini..."></textarea><br>
+    <button id="saveBtn">Simpan Kode</button>
+
+    <script>
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            const code = document.getElementById('editor').value;
+            saveCodeToFile(code, 'my-code.js');
+        });
+
+        function saveCodeToFile(codeContent, filename) {
+            const blob = new Blob([codeContent], { type: 'text/javascript;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
